@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El cofre de Lautaro</title>
+<meta name="claude:search" content="Portfolio personal interactivo en 3D de Lautaro Schmitt. Un cofre se abre y aparece una isla al atardecer, de luz naranja y sombras moradas; se recorre arrastrando, con zoom, y cuenta su vida en siete zonas: Argentina, Catalunya, trayectoria, estudios, proyectos, sobre mí y redes. Web tipo juego, como la de Bruno Simon.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio en 3D de Lautaro Schmitt, desarrollador de aplicaciones y videojuegos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="lienzo" aria-hidden="true"></canvas>
+<header>
+  <h1>Lautaro Schmitt</h1>
+  <p>Desarrollador de aplicaciones y videojuegos</p>
+</header>
+<nav id="arriba" aria-label="Controles">
+  <button id="mapa" hidden>Ver toda la isla</button>
+  <button id="noche" hidden>Noche</button>
+  <div id="idiomas" role="group" aria-label="Idioma"></div>
+  <button id="sonido" aria-pressed="true">Sonido: sí</button>
+</nav>
+<button id="volver" hidden>‹ Volver a la isla</button>
+<button id="antes" class="lado" hidden><i aria-hidden="true">‹</i><span></span></button>
+<button id="luego" class="lado" hidden><span></span><i aria-hidden="true">›</i></button>
+<button id="abrir" disabled>Cargando el cofre…</button>
+<div id="etiquetas" class="no"></div>
+<div id="apps"></div>
+<div id="onomas" aria-hidden="true"></div>
+<nav id="zonas" aria-label="Zonas de la isla" hidden></nav>
+<main id="abajo" hidden>
+  <div id="cine" role="group" aria-label="Proyectos" hidden></div>
+  <section id="globo" aria-live="polite">
+    <b id="titulo">Lautaro</b>
+    <p id="texto"></p>
+    <div id="pie"><span id="puntos"></span><a id="repo" target="_blank" rel="noopener" hidden>Ver repositorio</a><button id="sigue">Siguiente</button></div>
+  </section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
