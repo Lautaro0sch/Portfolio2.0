@@ -13,8 +13,8 @@ export const ZONAS = {
     palabras: ["¡Clac clac!", "¡Bip!", "Tipeando…"],
     frases: [
       "Esta es mi trayectoria profesional y lo que he ido aprendiendo.",
-      "UNNOX Group es parte de mi camino: aquí sigo creciendo.",
-      "En PPG Refinish Iberia fui trainee de Business Data Analytics: webs en SharePoint y paneles de Power BI sobre ventas globales.",
+      "UNNOX Group es mi nueva etapa como desarrollador: aquí sigo creciendo, creando aplicaciones en el día a día.",
+      "En PPG Refinish Iberia fui trainee de Business Data Analytics: creé apps en Power Apps y dashboards de Power BI sobre ventas globales.",
       "También usé Databricks, Power Automate y Power Apps para tratar datos y ahorrar trabajo repetido."
     ],
     fotos: ["img/unnox.png", "img/ppg.png"], pies: ["UNNOX Group", "PPG Refinish Iberia"]
@@ -37,7 +37,9 @@ export const ZONAS = {
     titulo: "Argentina",
     palabras: ["¡Goool!", "¡Che!", "¡Eeeh!", "¡Vamooo!"],
     frases: [
-      "Nací en Argentina. Allí empecé a programar mirando tutoriales."
+      "Nací en Argentina y me crie en un pueblo pequeño hasta los 18 años.",
+      "Allí empezó todo: siempre me llamaron la atención la programación y el tratamiento de datos, y aprendía mirando tutoriales.",
+      "A los 18 tomé una gran decisión: irme a Barcelona para convertir esa curiosidad en mi profesión."
     ],
     fotos: ["img/obelisco.jpg", "img/iguazu.jpg"], pies: ["Buenos Aires", "Iguazú"],
     creditos: ["Sking · CC BY-SA 4.0", "Tomfriedel · CC BY 3.0"]
@@ -48,7 +50,7 @@ export const ZONAS = {
     frases: [
       "Ahora vivo en Catalunya, y también hablo catalán.",
       "Vine a estudiar DAM, Desarrollo de Aplicaciones Multiplataforma, en el Institut l'Estatut.",
-      "En PPG Refinish Iberia fui trainee de Business Data Analytics: webs en SharePoint y paneles de Power BI sobre ventas globales.",
+      "En PPG Refinish Iberia fui trainee de Business Data Analytics: creé apps en Power Apps y dashboards de Power BI sobre ventas globales.",
       "También usé Databricks para tratar los datos, y Power Automate y Power Apps para quitar trabajo repetido."
     ],
     fotos: ["img/sagrada.jpg", "img/montserrat.jpg"], pies: ["Barcelona", "Montserrat"],
@@ -71,8 +73,8 @@ export const ZONAS = {
     palabras: ["Fsss…", "¡Ahhh!", "Glu glu", "Slurp"],
     frases: [
       "Un mate y te cuento qué sé hacer.",
-      "Videojuegos con Unity y C#. Webs con HTML, CSS y JavaScript. Aplicaciones con Java, Kotlin y Python.",
-      "Y datos: SQL, DAX, Power Query, Power BI, Snowflake, SharePoint, Power Automate y Power Apps.",
+      "Videojuegos con Unity y C#. Webs con HTML, CSS, TypeScript y JavaScript. Aplicaciones con Java, Kotlin y Python.",
+      "Y datos: SQL, NoSQL, MariaDB, DAX, Power Query, Power BI, Snowflake, SharePoint, Power Automate y Power Apps.",
       "Hablo español, inglés y catalán. Lo que más me gusta es juntar tecnología y creatividad."
     ]
   },
