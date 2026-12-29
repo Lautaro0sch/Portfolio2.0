@@ -335,7 +335,6 @@ export function catalunya() {
   pon(g, new THREE.CylinderGeometry(0.07, 0.07, 1.1, 20), PLATA, 0.1, 0.72, 0);
   const c = extruido(P, S, F, M); c.castShadow = c.receiveShadow = true; m.add(c);
   m.add(relieve(P, S, F, 1.02, 130, 130, (x, y) => 0.012 + 0.34 * pir(x, y) * (0.25 + ruido(x * 26 + 3, y * 26)) + 0.02 * ruido(x * 14, y * 14), M));
-  banderin(m, 0.1356 * S, -0.13 * S, F, senyera(200, 128));
   m.rotation.x = -0.06;
   const bas = basilica(), sj = santJordi(); bas.position.set(-1.4, 0, 1.0); bas.rotation.y = 0.3; bas.scale.setScalar(0.82); sj.position.set(1.22, 0, 0.8); g.add(bas, sj);
   // Destellos de colores que salen de las torres
