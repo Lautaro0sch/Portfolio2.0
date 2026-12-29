@@ -232,10 +232,15 @@ function solDeMayo() {
   pon(g, new THREE.CircleGeometry(0.06, 32), mat("#fff3b0", 0.3, 0, { emissive: "#ffe27a", emissiveIntensity: 0.6 }), 0, 0, 0.09);
   g.userData.rayos = rayos; return g;
 }
-// Aro que late sobre la ciudad donde vivo o nací
-function latido(padre, x, y, z, color) {
-  const a = [0, 0.5].map((f) => { const o = new THREE.Mesh(new THREE.RingGeometry(0.075, 0.105, 32), new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, side: THREE.DoubleSide })); o.position.set(x, y, z); o.userData.f = f; padre.add(o); return o; });
-  return (t) => a.forEach((o) => { const k = (t * 0.7 + o.userData.f) % 1; o.scale.setScalar(0.5 + k * 2.2); o.material.opacity = 1 - k; });
+// Insignia fija de Lautaro sobre la zona donde vivo
+function latido(padre, x, y, z) {
+  const logo = lienzo(128, 128, (c, w, h) => {
+    c.fillStyle = "#1c1318"; c.beginPath(); c.roundRect(8, 8, w - 16, h - 16, 24); c.fill();
+    c.strokeStyle = "#ffc24a"; c.lineWidth = 8; c.stroke();
+    c.fillStyle = "#fff8e8"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "400 82px 'Lilita One', sans-serif"; c.fillText("L", w / 2, h / 2 + 4);
+  });
+  pon(padre, new THREE.PlaneGeometry(0.24, 0.24), new THREE.MeshStandardMaterial({ map: logo, transparent: true, roughness: 0.5 }), x, y, z);
+  return () => {};
 }
 function pelota(r) {
   const g = grupo(), b = grupo(g), neg = mat("#1d2030", 0.5); pon(b, bola(r, 40), mat("#ffffff", 0.4));
@@ -339,8 +344,8 @@ export function catalunya() {
   const bas = basilica(), sj = santJordi(); bas.position.set(-1.4, 0, 1.0); bas.rotation.y = 0.3; bas.scale.setScalar(0.82); sj.position.set(1.22, 0, 0.8); g.add(bas, sj);
   // Destellos de colores que salen de las torres
   const luces = ["#ffd23f", "#ff6b6b", "#5fd0e8", "#8be07a"].flatMap((k, i) => [0, 1].map((j) => { const s = pon(bas, bola(0.03, 10), new THREE.MeshBasicMaterial({ color: k })); s.castShadow = false; s.userData.f = i / 4 + j / 8; return s; }));
-  const late = latido(m, 0.1356 * S, -0.13 * S, F + 0.53, "#ffffff");
-  g.userData.anima = (t, on) => late(t) || (sj.userData.flor.rotation.set(0, Math.sin(t * 0.8) * 0.5, Math.sin(t * 1.4) * 0.035), 0) || luces.forEach((s, i) => { const k = (t * 0.22 + s.userData.f) % 1; s.visible = on; s.position.set(Math.sin(k * 5 + i * 1.7) * (0.25 + k * 0.4), 0.9 + k * 1.1, Math.cos(k * 5 + i * 1.7) * 0.4); s.scale.setScalar(Math.sin(k * Math.PI) + 0.01); });
+  latido(m, 0.1356 * S, -0.13 * S, F + 0.53);
+  g.userData.anima = (t, on) => (sj.userData.flor.rotation.set(0, Math.sin(t * 0.8) * 0.5, Math.sin(t * 1.4) * 0.035), 0) || luces.forEach((s, i) => { const k = (t * 0.22 + s.userData.f) % 1; s.visible = on; s.position.set(Math.sin(k * 5 + i * 1.7) * (0.25 + k * 0.4), 0.9 + k * 1.1, Math.cos(k * 5 + i * 1.7) * 0.4); s.scale.setScalar(Math.sin(k * Math.PI) + 0.01); });
   return g;
 }
 
@@ -389,14 +394,14 @@ export function mate(suelto) {
   const veta = lienzo(1024, 512, (c, w, h) => { c.fillStyle = "#c98a52"; c.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { c.strokeStyle = i % 3 ? "#b67842" : "#dba06a"; c.lineWidth = 2 + (i % 4); const y = (i * 53) % h; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(w * 0.3, y + 14, w * 0.6, y - 16, w, y + 6); c.stroke(); } c.fillStyle = "#a5683a"; for (const y of [170, 341]) c.fillRect(0, y, w, 5); });
   pon(g, caja(3.7, 0.13, 2.1, 0.06), mat("#b57a4a", 0.7), 0.02, 0.065, 0.05); pon(g, new THREE.PlaneGeometry(3.6, 2.0), new THREE.MeshStandardMaterial({ map: veta }), 0.02, 0.133, 0.05, -Math.PI / 2);
   // Termo de acero esmaltado, con asa y pico cebador
-  const T = grupo(g, -1.12, 0.13, -0.3), verde = mat("#2c3338", 0.45, 0.1), osc = mat("#2c3338", 0.5), pl = lienzo(512, 256, (c) => { c.fillStyle = "#f3ead2"; c.beginPath(); c.roundRect(8, 8, 496, 240, 40); c.fill(); c.strokeStyle = "#c97a12"; c.lineWidth = 10; c.stroke(); c.fillStyle = "#3a2a55"; c.textAlign = "center"; c.font = "400 96px 'Lilita One', sans-serif"; c.fillText("Lautaro", 256, 130); c.font = "400 46px 'Lilita One', sans-serif"; c.fillStyle = "#c97a12"; c.fillText("¿unos mates?", 256, 200); });
+  const T = grupo(g, -1.12, 0.13, -0.3), verde = mat("#2c3338", 0.45, 0.1), osc = mat("#2c3338", 0.5), pl = lienzo(512, 256, (c) => { c.fillStyle = "#f3ead2"; c.beginPath(); c.roundRect(8, 8, 496, 240, 40); c.fill(); c.strokeStyle = "#c97a12"; c.lineWidth = 10; c.stroke(); c.fillStyle = "#3a2a55"; c.textAlign = "center"; c.font = "400 96px 'Lilita One', sans-serif"; c.fillText("Lautaro", 256, 130); c.font = "400 46px 'Lilita One', sans-serif"; c.fillStyle = "#c97a12"; c.fillText("¿unos mates?", 256, 200); }); T.scale.setScalar(1.25);
   pon(T, new THREE.LatheGeometry([[0, 0.05], [0.4, 0.05], [0.42, 0.12], [0.42, 1.5], [0.39, 1.66], [0.29, 1.8], [0.27, 1.86], [0, 1.86]].map(([x, y]) => new THREE.Vector2(x, y)), 48), verde);
   for (const y of [0.1, 0.24, 1.5]) pon(T, new THREE.CylinderGeometry(0.43, 0.43, y === 0.1 ? 0.2 : 0.045, 48), y === 0.1 ? osc : PLATA, 0, y, 0);
   pon(T, new THREE.CylinderGeometry(0.25, 0.28, 0.13, 40), osc, 0, 1.92, 0); pon(T, new THREE.CylinderGeometry(0.21, 0.23, 0.2, 40), PLATA, 0, 2.08, 0); pon(T, new THREE.CylinderGeometry(0.09, 0.12, 0.1, 24), osc, 0, 2.22, 0);
   pon(T, new THREE.CapsuleGeometry(0.05, 0.2, 6, 14), PLATA, 0.24, 2.06, 0.06, 0, 0, -1.1);
   pon(T, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-0.38, 1.44, 0), V(-0.62, 1.42, 0), V(-0.72, 1.2, 0), V(-0.71, 0.8, 0), V(-0.6, 0.6, 0), V(-0.38, 0.58, 0)]), 36, 0.055, 12), osc);
   // Medialunas
-  const pla = grupo(g, 1.12, 0.13, 0.62); pon(pla, new THREE.CylinderGeometry(0.56, 0.4, 0.07, 44), mat("#ffffff", 0.3), 0, 0.04, 0); pon(pla, new THREE.TorusGeometry(0.52, 0.018, 8, 48), mat("#2b8fd0", 0.4), 0, 0.078, 0, Math.PI / 2);
+  const pla = grupo(g, 1.12, 0.13, 0.62); pla.scale.setScalar(1.25); pon(pla, new THREE.CylinderGeometry(0.56, 0.4, 0.07, 44), mat("#ffffff", 0.3), 0, 0.04, 0); pon(pla, new THREE.TorusGeometry(0.52, 0.018, 8, 48), mat("#2b8fd0", 0.4), 0, 0.078, 0, Math.PI / 2);
   const media = (x, y, z, ry) => { const q = grupo(pla, x, y, z); q.rotation.y = ry; for (let i = 0; i < 9; i++) { const a = -1.25 + (i / 8) * 2.5, k = 0.05 + 0.085 * Math.cos(a * 0.98) ** 0.8; pon(q, bola(k, 16), mat(i % 2 ? "#d98a34" : "#eba84a", 0.35), Math.sin(a) * 0.24, 0, -Math.cos(a) * 0.24 + 0.12).scale.set(0.72, 0.9, 1); } };
   media(-0.2, 0.17, 0.08, 0.4); media(0.2, 0.17, -0.1, -2.2); media(0.03, 0.34, 0.02, 1.4);
   // Vapor

@@ -57,18 +57,16 @@ const ORDEN = ["argentina", "estudios", "catalunya", "trayectoria", "proyectos",
 // Centro de cada zona (en el cine, las palomitas quedan a un lado)
 const base = (id) => (id && id !== "cofre" ? V(SITIOS[id][0], 0, SITIOS[id][1]) : V(0, 0, 0));
 let monedas, abierto = false, zona = null, alto = false, fraseN = 0, frases = [], proy = null;
-function faviconCofre(abierto) {
-  const svg = abierto
-    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1c1318"/><path d="M10 29l4-19h36l4 19H10z" fill="#8f4e38"/><path d="M14 10h36l-5 19H19z" fill="#d58a48"/><path d="M8 30h48v25H8z" fill="#7a3f32"/><path d="M8 30h48v8H8z" fill="#a85d3d"/><path d="M26 33h12v22H26z" fill="#c98a43"/><rect x="27" y="36" width="10" height="8" rx="2" fill="#ffd98a"/><circle cx="32" cy="40" r="2" fill="#1c1318"/><path d="M15 50h34" stroke="#4d2927" stroke-width="3"/></svg>`
-    : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1c1318"/><path d="M10 27c0-9 7-16 16-16h12c9 0 16 7 16 16v7H10z" fill="#8f4e38"/><path d="M10 27h44v6H10z" fill="#d58a48"/><path d="M8 30h48v25H8z" fill="#7a3f32"/><path d="M8 30h48v8H8z" fill="#a85d3d"/><path d="M26 33h12v22H26z" fill="#c98a43"/><rect x="27" y="36" width="10" height="8" rx="2" fill="#ffd98a"/><circle cx="32" cy="40" r="2" fill="#1c1318"/><path d="M15 50h34" stroke="#4d2927" stroke-width="3"/></svg>`;
+function faviconLautaro() {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1c1318"/><path d="M18 12h10v34h20v8H18z" fill="#fff3e6"/><path d="M18 12h10v8H18zm30 34h8v8h-8z" fill="#ffc861"/></svg>`;
   $("favicon").href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
-faviconCofre(false);
+faviconLautaro();
 
 function monta() {
   CINE = cine(PROYECTOS); CINE.visible = false; CINE.position.copy(base("proyectos")); esc.add(CINE);
   for (const id in DEF) {
-    const d = DEF[id], g = new THREE.Group(), m = MODELO[id](); m.rotation.y = d.g || 0; if (id === "mate") m.scale.setScalar(0.8); g.add(m);
+    const d = DEF[id], g = new THREE.Group(), m = MODELO[id](); m.rotation.y = d.g || 0; if (id === "mate") m.scale.setScalar(0.45); g.add(m);
     const h = new THREE.Mesh(new THREE.BoxGeometry(...d.c)); h.position.set(d.cx || 0, d.c[1] / 2, 0); h.visible = false; h.userData.id = id; g.add(h); cajas.push(h);
     esc.add(g); obj[id] = { g, m, d, k: id === "cofre" ? 1 : -1, esp: 0, vis: id === "cofre" ? 1 : 0, quiere: 1, over: 0, sitio: V(0, 0, 0) };
     if (d.et != null) {
@@ -254,7 +252,7 @@ function sale() {
 let arco = 9;
 function cambia() { if (zona === "trayectoria" && !quieto) obj.trayectoria.m.userData.tapa.rotation.x = 1.45; ponFotos(zona); rotulos(); arco = 0; FX.salto(); coloca(); }
 function abre() {
-  if (abierto || $("abrir").disabled) return; abierto = true; faviconCofre(true); despierta(); FX.abrir(); $("abrir").hidden = true; document.body.classList.add("abierto"); $("noche").hidden = false; descubre = 0; zoom = zoomInicial(); foco.z = alto ? 1.4 : 0;
+  if (abierto || $("abrir").disabled) return; abierto = true; faviconLautaro(); despierta(); FX.abrir(); $("abrir").hidden = true; document.body.classList.add("abierto"); $("noche").hidden = false; descubre = 0; zoom = zoomInicial(); foco.z = alto ? 1.4 : 0;
   ORDEN.forEach((id, i) => { obj[id].k = 0; obj[id].esp = 0.55 + i * 0.2; });
   luego(quieto ? 0 : 0.48, () => tiraMonedas(64)); coloca();
   luego(quieto ? 0 : 2.9, () => { if (zona) return; $("etiquetas").className = ""; if (SITIOS[inicio]) return entra(inicio); habla(ZONAS.yo.frases); paseo(); });
