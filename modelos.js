@@ -232,16 +232,6 @@ function solDeMayo() {
   pon(g, new THREE.CircleGeometry(0.06, 32), mat("#fff3b0", 0.3, 0, { emissive: "#ffe27a", emissiveIntensity: 0.6 }), 0, 0, 0.09);
   g.userData.rayos = rayos; return g;
 }
-// Insignia fija de Lautaro sobre la zona donde vivo
-function latido(padre, x, y, z) {
-  const logo = lienzo(128, 128, (c, w, h) => {
-    c.fillStyle = "#1c1318"; c.beginPath(); c.roundRect(8, 8, w - 16, h - 16, 24); c.fill();
-    c.strokeStyle = "#ffc24a"; c.lineWidth = 8; c.stroke();
-    c.fillStyle = "#fff8e8"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "400 82px 'Lilita One', sans-serif"; c.fillText("L", w / 2, h / 2 + 4);
-  });
-  pon(padre, new THREE.PlaneGeometry(0.24, 0.24), new THREE.MeshStandardMaterial({ map: logo, transparent: true, roughness: 0.5 }), x, y, z);
-  return () => {};
-}
 function pelota(r) {
   const g = grupo(), b = grupo(g), neg = mat("#1d2030", 0.5); pon(b, bola(r, 40), mat("#ffffff", 0.4));
   const v = new THREE.IcosahedronGeometry(1, 0).attributes.position, P = [];
@@ -344,7 +334,6 @@ export function catalunya() {
   const bas = basilica(), sj = santJordi(); bas.position.set(-1.4, 0, 1.0); bas.rotation.y = 0.3; bas.scale.setScalar(0.82); sj.position.set(1.22, 0, 0.8); g.add(bas, sj);
   // Destellos de colores que salen de las torres
   const luces = ["#ffd23f", "#ff6b6b", "#5fd0e8", "#8be07a"].flatMap((k, i) => [0, 1].map((j) => { const s = pon(bas, bola(0.03, 10), new THREE.MeshBasicMaterial({ color: k })); s.castShadow = false; s.userData.f = i / 4 + j / 8; return s; }));
-  latido(m, 0.1356 * S, -0.13 * S, F + 0.53);
   g.userData.anima = (t, on) => (sj.userData.flor.rotation.set(0, Math.sin(t * 0.8) * 0.5, Math.sin(t * 1.4) * 0.035), 0) || luces.forEach((s, i) => { const k = (t * 0.22 + s.userData.f) % 1; s.visible = on; s.position.set(Math.sin(k * 5 + i * 1.7) * (0.25 + k * 0.4), 0.9 + k * 1.1, Math.cos(k * 5 + i * 1.7) * 0.4); s.scale.setScalar(Math.sin(k * Math.PI) + 0.01); });
   return g;
 }
